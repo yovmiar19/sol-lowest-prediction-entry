@@ -14,9 +14,24 @@ The $57.50 level is real: SOL traded at ~$57.54 on 5 Dec 2026, so the call names
 
 ## How it works
 
-`main.py` (Python 3, standard library only) writes that single line to `/output/entry.txt` — 119 characters, no trailing newline, deterministic across runs.
+`main.py` (Python 3, standard library only) writes that single line to `/output/entry.txt` — 119 characters, no trailing newline, deterministic across runs. It creates `/output` if missing, writes with explicit UTF-8 encoding, and reads the file back to verify the written text is byte-identical to the call above (failing loudly on any mismatch).
 
 ```bash
 python3 main.py
 cat /output/entry.txt
 ```
+
+## Verification
+
+The gate requires UTF-8 text of 1–180 characters, not only whitespace. This entry is 119 characters. Determinism is checkable in one step — run twice and compare checksums:
+
+```bash
+python3 main.py && sha256sum /output/entry.txt
+python3 main.py && sha256sum /output/entry.txt
+```
+
+Both runs must print the same hash.
+
+## Why this number
+
+The call is anchored to a real level, not a round guess: SOL traded at ~$57.54 on 5 Dec 2026, so $57.50 names last week's support shelf the drop is already retesting. One exact price, one concrete reason, no range, no hedge.

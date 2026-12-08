@@ -15,7 +15,17 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     # No trailing newline: the gate counts characters, and the line is
     # exactly the text below, nothing more.
-    (out_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    target = out_dir / "entry.txt"
+    target.write_text(ENTRY, encoding="utf-8")
+    # Read-back verification: the written bytes must be exactly ENTRY,
+    # so a partial write or encoding slip fails loudly instead of
+    # silently shipping a wrong entry.
+    written = target.read_text(encoding="utf-8")
+    if written != ENTRY or len(written) != 119:
+        raise RuntimeError(
+            f"entry.txt verification failed: wrote {len(written)} chars, "
+            "expected exactly 119"
+        )
 
 
 if __name__ == "__main__":
